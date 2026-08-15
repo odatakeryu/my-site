@@ -4,9 +4,12 @@ const path = require("path");
 const srcDir = path.join(__dirname, "src");
 const publicDir = path.join(__dirname, "public");
 
+const commit = process.env.GITHUB_SHA || "local-build";
+
 function build() {
   const header = fs.readFileSync(path.join(srcDir, "header.html"), "utf8");
-  const footer = fs.readFileSync(path.join(srcDir, "footer.html"), "utf8");
+  const footerTemplate = fs.readFileSync(path.join(srcDir, "footer.html"), "utf8");
+  const footer = footerTemplate.replace("{{commit}}", commit);
 
   if (!fs.existsSync(publicDir)) {
     fs.mkdirSync(publicDir, { recursive: true });
